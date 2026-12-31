@@ -1,0 +1,23 @@
+{
+  "name": "smart-appointment-booking-system",
+  "version": "1.0.0",
+  "description": "Smart Appointment Booking System with React, Node.js, and SQLite",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n API,UI -c blue,green \"node --watch server.js\" \"vite\"",
+    "server": "node server.js",
+    "client": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "vite": "^6.2.0"
+  }
+}
