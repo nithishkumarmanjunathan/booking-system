@@ -41,6 +41,20 @@ booking-system/
 
 ---
 
+## Deploying from GitHub (Free Hosting on Render)
+
+> **Why GitHub Pages won't work:** GitHub Pages only hosts static HTML pages and cannot run Node.js (`server.js`) or SQLite. Instead, connect your GitHub repo to **Render.com** (free):
+
+1. Push this repo to GitHub.
+2. Go to [render.com](https://render.com) → **New +** → **Web Service** → select your GitHub repository.
+3. Use these settings:
+   - **Build Command:** `npm install && npm run build`
+   - **Start Command:** `npm start`
+   - **Environment Variable:** `NODE_VERSION` = `22` (or higher)
+4. Click **Deploy Web Service** — Render gives you a live `https://...onrender.com` link serving both the React UI and the backend API!
+
+---
+
 ## Accessing the Admin Dashboard (Secret Owner Entry)
 
 To keep the customer booking page clean, the **Owner Desk (Admin Dashboard)** is hidden from regular customers:

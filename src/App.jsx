@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import Customer from './Customer.jsx';
 import Admin from './Admin.jsx';
 
-export const API_URL = 'http://localhost:3001/api';
+export const API_URL = import.meta.env.DEV ? 'http://localhost:3001/api' : '/api';
 
 function App() {
   const [page, setPage] = useState('customer');

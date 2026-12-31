@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { DatabaseSync } from 'node:sqlite';
@@ -5,7 +8,7 @@ import { DatabaseSync } from 'node:sqlite';
 // ==========================================
 // 1. EASY SETTINGS (Change these anytime!)
 // ==========================================
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 const BUSINESS_NAME = 'GlowCare Studio';
 const ADMIN_PASSWORD = 'admin123'; // Secret password for Owner Desk
 const SERVICES = ['Haircut', 'Beard Trim', 'Facial Cleanup', 'Hair Spa'];
@@ -689,7 +692,7 @@ app.post('/api/bookings', (req, res) => {
   } catch (err) {
     try {
       db.exec('ROLLBACK');
-    } catch {}
+    } catch { }
     return res.status(409).json({
       error: 'That slot was just booked by someone else. Please pick another time.',
       alternatives: findAlternatives(date, time, 5),
@@ -831,6 +834,17 @@ app.delete('/api/bookings/:reference', (req, res) => {
   }
   res.json({ ok: true, deleted: ref });
 });
+
+// Serve the built React frontend (dist/) when deployed
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const distDir = path.join(__dirname, 'dist');
+if (fs.existsSync(distDir)) {
+  app.use(express.static(distDir));
+  app.get('/{*splat}', (req, res, next) => {
+    if (req.path.startsWith('/api')) return next();
+    res.sendFile(path.join(distDir, 'index.html'));
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`${BUSINESS_NAME} API running at http://localhost:${PORT}`);
